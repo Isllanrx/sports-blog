@@ -4,7 +4,7 @@ function extractFirstImage(html) {
   var div = document.createElement('div')
   div.innerHTML = html
   var img = div.querySelector('img')
-  return img ? img.src : '/assets/images/campo_de_futebol-upscaled.webp'
+  return img ? img.src : '/assets/images/campo_de_futebol-upscaled.webp?v=2'
 }
 
 function createSnippet(html, length) {
@@ -28,7 +28,7 @@ function createCardHTML(post, index, isFeatured) {
   return [
     '<a href="/pages/postagens?id=' + index + '" class="' + cardClass + '">',
     '  <div class="' + imageClass + '">',
-    '    <img src="' + image + '" alt="' + post.titulo + '" width="' + imgWidth + '" height="' + imgHeight + '" loading="lazy">',
+    '    <img src="' + image + '" alt="' + post.titulo + '" width="' + imgWidth + '" height="' + imgHeight + '" ' + (isFeatured ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"') + '>',
     '  </div>',
     '  <div class="' + contentClass + '">',
     '    <span class="badge ' + categoryClass + '">' + (post.categoria || 'Esporte') + '</span>',

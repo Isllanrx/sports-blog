@@ -37,7 +37,14 @@ function carregarPost() {
       var dateEl = document.getElementById('article-date')
       if (dateEl) dateEl.textContent = post.data || ''
 
-      if (corpo) corpo.innerHTML = post.conteudo
+      if (corpo) {
+        corpo.innerHTML = post.conteudo
+        var imgs = corpo.querySelectorAll('img')
+        for (var i = 0; i < imgs.length; i++) {
+          imgs[i].decoding = 'async'
+          if (i > 0) imgs[i].loading = 'lazy'
+        }
+      }
       document.title = post.titulo + ' - Blog de Esportes'
     })
     .catch(function () {
