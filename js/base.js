@@ -54,7 +54,7 @@ function iniciarNav() {
   document.querySelectorAll(".paths a, .home a").forEach(function (link) {
     try {
       var linkPath = new URL(link.href).pathname;
-      if (currentPath === linkPath || (currentPath === "/" && linkPath === "/index.html")) {
+      if (currentPath === linkPath || (currentPath === "/" && (linkPath === "/index" || linkPath === "/index.html"))) {
         link.classList.add("active");
       }
     } catch (e) {}
@@ -62,7 +62,7 @@ function iniciarNav() {
 }
 
 if (document.readyState === "loading") {
-  window.addEventListener("load", iniciarNav);
+  document.addEventListener("DOMContentLoaded", iniciarNav);
 } else {
   iniciarNav();
 }
